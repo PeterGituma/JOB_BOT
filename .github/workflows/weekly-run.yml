@@ -1,0 +1,68 @@
+# name: Weekly Job Bot Run
+
+# on:
+#   schedule:
+#     # Run every Monday at 9 AM UTC
+#     - cron: '0 9 * * 1'
+#   workflow_dispatch:  # Allow manual trigger
+
+# jobs:
+#   run-job-bot:
+#     runs-on: ubuntu-latest
+
+#     steps:
+#       - name: Checkout repository
+#         uses: actions/checkout@v3
+
+#       - name: Set up Python
+#         uses: actions/setup-python@v4
+#         with:
+#           python-version: '3.11'
+
+#       - name: Install dependencies
+#         run: |
+#           python -m pip install --upgrade pip
+#           pip install -r requirements.txt
+
+#       - name: Run Job Bot
+#         env:
+#           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+#         run: python main.py
+
+#       - name: Commit and push results (optional)
+#         run: |
+#           git config --local user.email "action@github.com"
+#           git config --local user.name "GitHub Action"
+#           git add -A
+#           git commit -m "Weekly job bot run - $(date +'%Y-%m-%d')" || echo "No changes to commit"
+#           git push
+
+name: Weekly Job Bot
+
+on:
+  schedule:
+    - cron: "0 9 * * MON" # every Monday at 09:00 UTC (adjust if needed)
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run job bot
+        env:
+          SMTP_APP_PASSWORD: ${{ secrets.SMTP_APP_PASSWORD }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }} # optional if you use AI
+        run: |
+          python main.py --config config.yaml

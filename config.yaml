@@ -1,0 +1,108 @@
+# # Job Bot Configuration
+
+# # RSS Feeds
+# rss_feeds:
+#   - url: "https://example.com/feed.xml"
+#     name: "Example Job Board"
+
+# # Remotive API
+# remotive:
+#   enabled: true
+#   base_url: "https://remotive.com/api/remote-jobs"
+
+# # AI Generator (Optional)
+# ai_generator:
+#   enabled: false
+#   api_key: "your_openai_api_key_here"
+#   model: "gpt-3.5-turbo"
+
+# # Output
+# output:
+#   format: "json"  # json or csv
+#   directory: "./output"
+
+# # Filtering
+# filters:
+#   keywords: []
+#   exclude_keywords: []
+#   min_salary: null
+#   max_salary: null
+# Basic configuration
+email:
+  to: "peter.l.gituma@gmail.com"
+  from: "your.bot.email@example.com" # set this to the actual sending email
+  smtp_server: "smtp.gmail.com"
+  smtp_port: 465
+
+# job sources: you can add RSS URLs or API endpoints
+sources:
+  rss:
+    - "https://www.google.com/alerts/feeds/your-google-alert-feed" # replace with your feed
+  remotive: true # use Remotive public API as an example (remote-focused)
+
+# Filtering keywords (case-insensitive)
+keywords:
+  - "full stack"
+  - "full-stack"
+  - "software developer"
+  - "software engineer"
+  - "web developer"
+  - "react"
+  - "node"
+  - "nodejs"
+  - "node.js"
+  - "express"
+  - "typescript"
+  - "javascript"
+  - "nextjs"
+  - "angular"
+  - "vue"
+  - ".net"
+  - "dotnet"
+  - "c#"
+  - "c sharp"
+  - "asp.net"
+  - "rest api"
+  - "restful"
+  - "microservices"
+  - "azure"
+  - "azure devops"
+  - "aws"
+  - "cloud developer"
+  - "postgresql"
+  - "mysql"
+  - "mongodb"
+  - "devops"
+  - "api developer"
+  - "backend developer"
+  - "frontend developer"
+  - "government"
+  - "OPS"
+  - "programmer analyst"
+  - "I&IT"
+  - "php"
+  - "wordpress"
+  - "power platform"
+  - "power apps"
+
+# Email templates: keep simple; AI can expand if enabled
+templates:
+  outreach:
+    subject: "Interest in {title} — Full Stack Developer (React, Node, .NET)"
+    body: |
+      Hi {contact_name},
+
+      My name is Peter Gituma, and I'm a Full Stack Developer with hands-on experience in React, Node.js, .NET Core, and Azure DevOps. I’ve worked in both startup and government environments, including building REST APIs, cloud integrations, and modernizing legacy systems for the Ontario Public Service.
+
+      I'm very interested in the {title} role at {company}. The position aligns well with my background in full-stack development, cloud services, CI/CD, and scalable web application design.
+
+      Here is the job link for reference: {link}
+
+      Could you please share the next steps or point me to the appropriate contact?
+
+      Thank you,  
+      Peter
+  follow_up:
+    subject: "Following up on {title} application"
+    body: |
+      Hi {contact_name},
